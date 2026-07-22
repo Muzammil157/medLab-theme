@@ -1,0 +1,68 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "contact_information_p4bEYJ": {
+          "type": "contact_information",
+          "settings": {
+            "title": "",
+            "store_location": "<p>2939 N. Powerline Road <br\/>Pompano Beach, FL 33069 USA<\/p>",
+            "store_phone": "<p><a href=\"tel:+1 (800) 660-5998\" title=\"tel:+1 (800) 660-5998\">+1 (800) 660-5998<\/a><br\/><a href=\"tel:+1 (954) 428-9596\" title=\"tel:+1 (954) 428-9596\">+1 (954) 428-9596<\/a><\/p>",
+            "store_email": "<p><a href=\"mailto:customerservice@medlabsupply.com\" title=\"mailto:customerservice@medlabsupply.com\">customerservice@medlabsupply.com<\/a><\/p>",
+            "store_hours": "<p>Mon-Fri \/ 9am-4pm EST (GMT5)<\/p>"
+          }
+        },
+        "footer-0": {
+          "type": "text",
+          "settings": {
+            "title": "Medical and Lab Supplies",
+            "content": "<p>At MedLab Supply, we deliver reliable lab and medical products, ensuring professionals can work safely and effectively in their fields.<\/p>",
+            "show_social_media": true,
+            "enable_follow_on_shop": true
+          }
+        },
+        "footer-1": {
+          "type": "links",
+          "settings": {
+            "menu": "footer"
+          }
+        },
+        "links_hKHUfW": {
+          "type": "links",
+          "settings": {
+            "menu": "quick-links"
+          }
+        },
+        "footer-2": {
+          "type": "newsletter",
+          "settings": {
+            "title": "Subscribe & Save",
+            "subheading": "<p>Join our community for exclusive offers, product updates, and expert tips. Stay informed and save on your next purchase!<\/p>",
+            "image": "shopify:\/\/shop_images\/Footer_BBB.png",
+            "image_url": "https:\/\/www.bbb.org\/us\/fl\/pompano-beach\/profile\/lab-equipment\/research-laboratory-supply-inc-0633-11010007#bbbonlineclick",
+            "image_max_width": 300,
+            "mobile_image_max_width": 250
+          }
+        }
+      },
+      "block_order": [
+        "contact_information_p4bEYJ",
+        "footer-0",
+        "footer-1",
+        "links_hKHUfW",
+        "footer-2"
+      ],
+      "settings": {
+        "show_payment_icons": true,
+        "show_locale_selector": true,
+        "show_country_selector": true
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

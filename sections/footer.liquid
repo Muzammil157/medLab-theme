@@ -1,0 +1,503 @@
+<footer class="footer" data-section-id="{{ section.id }}" data-section-type="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__wrapper">
+      {%- if section.blocks.size > 0 -%}
+        <div class="footer__block-list">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'text' -%}
+                <div class="footer__block-item footer__block-item--text" {{ block.shopify_attributes }}>
+                  {% if block.settings.title != blank %}
+                    <div class="footer__title heading h3">
+                      <span>{{ block.settings.title | escape }}</span>
+                    </div>
+                  {% endif %}
+
+                  <div id="block-{{ block.id }}" class="">
+                    <div class="footer__collapsible-content">
+                      <div class="rte">
+                        {{ block.settings.content }}
+                      </div>
+                      {%- if block.settings.show_social_media -%}
+                        {%- capture social_media -%}{% render 'social-media', show_social_media_name: false %}{%- endcapture -%}
+                      {%- endif -%}
+              
+                      {%- if social_media != blank or shop.features.follow_on_shop? and block.settings.enable_follow_on_shop -%}
+                        <div class="footer__aside-item--social">
+                          {{- social_media -}}
+
+                          {% comment %}
+                          {%- if shop.features.follow_on_shop? and block.settings.enable_follow_on_shop -%}
+                            <div class="footer__follow-on-shop">
+                              {{- shop | login_button: action: 'follow' -}}
+                            </div>
+                          {%- endif -%}
+                          {% endcomment %}
+                        </div>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                </div>
+              
+              {%- when 'contact_information' -%}
+                <div class="footer__block-item footer__block-item--contact" {{ block.shopify_attributes }}>
+                  {% if block.settings.title != blank %}
+                    <button class="footer__title heading h3" disabled aria-expanded="false" aria-controls="block-{{ block.id }}" data-action="toggle-collapsible">
+                      <span>{{ block.settings.title | escape }}</span>
+                      <span class="plus-button"></span>
+                    </button>
+                  {% endif %}
+
+                  <div id="block-{{ block.id }}" class="footer__collapsible_none">
+                    <div class="footer__collapsible-content_none">
+                      <div class="footer_contact_blocks">
+                        {% if block.settings.store_location != blank %}
+                          <div class="footer_contact_block footer_location_block">
+                            <div class="footer_contact_icon location-icon">
+                              <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <g clip-path="url(#clip0_166_107)">
+                                  <path d="M21 10.0746C21 17.0746 12 23.0746 12 23.0746C12 23.0746 3 17.0746 3 10.0746C3 7.68764 3.94821 5.39845 5.63604 3.71062C7.32387 2.0228 9.61305 1.07458 12 1.07458C14.3869 1.07458 16.6761 2.0228 18.364 3.71062C20.0518 5.39845 21 7.68764 21 10.0746Z" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                  <path d="M12 13.0746C13.6569 13.0746 15 11.7314 15 10.0746C15 8.41773 13.6569 7.07458 12 7.07458C10.3431 7.07458 9 8.41773 9 10.0746C9 11.7314 10.3431 13.0746 12 13.0746Z" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </g>
+                                <defs>
+                                  <clipPath id="clip0_166_107">
+                                    <rect width="24" height="24" fill="white" transform="translate(0 0.074585)"/>
+                                  </clipPath>
+                                </defs>
+                              </svg>
+                            </div>
+                            {{ block.settings.store_location }}
+                          </div>
+                        {% endif %}
+                        {% if block.settings.store_phone != blank %}
+                          <div class="footer_contact_block footer_phone_block">
+                            <div class="footer_contact_icon phone-icon">
+                              <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <g clip-path="url(#clip0_166_105)">
+                                  <path d="M15.0504 5.07458C16.0272 5.26515 16.9248 5.74284 17.6285 6.44652C18.3322 7.1502 18.8099 8.04785 19.0004 9.02458M15.0504 1.07458C17.0797 1.30002 18.972 2.20876 20.4167 3.65159C21.8613 5.09443 22.7724 6.98559 23.0004 9.01458M22.0004 16.9946V19.9946C22.0016 20.2731 21.9445 20.5488 21.8329 20.8039C21.7214 21.0591 21.5577 21.2882 21.3525 21.4764C21.1473 21.6647 20.905 21.8081 20.6412 21.8973C20.3773 21.9865 20.0978 22.0197 19.8204 21.9946C16.7433 21.6602 13.7874 20.6087 11.1904 18.9246C8.77425 17.3892 6.72576 15.3408 5.19042 12.9246C3.5004 10.3158 2.44866 7.34558 2.12042 4.25458C2.09543 3.97805 2.1283 3.69935 2.21692 3.43621C2.30555 3.17307 2.44799 2.93127 2.63519 2.72621C2.82238 2.52114 3.05023 2.35729 3.30421 2.24511C3.5582 2.13292 3.83276 2.07485 4.11042 2.07458H7.11042C7.59573 2.06981 8.06621 2.24166 8.43418 2.55812C8.80215 2.87457 9.0425 3.31403 9.11042 3.79458C9.23704 4.75465 9.47187 5.69731 9.81042 6.60459C9.94497 6.96251 9.97408 7.3515 9.89433 7.72547C9.81457 8.09943 9.62928 8.4427 9.36042 8.71459L8.09042 9.98458C9.51398 12.4881 11.5869 14.561 14.0904 15.9846L15.3604 14.7146C15.6323 14.4457 15.9756 14.2604 16.3495 14.1807C16.7235 14.1009 17.1125 14.13 17.4704 14.2646C18.3777 14.6031 19.3204 14.838 20.2804 14.9646C20.7662 15.0331 21.2098 15.2778 21.527 15.6521C21.8441 16.0264 22.0126 16.5042 22.0004 16.9946Z" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </g>
+                                <defs>
+                                  <clipPath id="clip0_166_105">
+                                    <rect width="24" height="24" fill="white" transform="translate(0 0.074585)"/>
+                                  </clipPath>
+                                </defs>
+                              </svg>
+                            </div>
+                            {{ block.settings.store_phone }}
+                          </div>
+                        {% endif %}
+                        {% if block.settings.store_email != blank %}
+                          <div class="footer_contact_block footer_email_block">
+                            <div class="footer_contact_icon email-icon">
+                              <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4.38086 4.07458H20.3809C21.4809 4.07458 22.3809 4.97458 22.3809 6.07458V18.0746C22.3809 19.1746 21.4809 20.0746 20.3809 20.0746H4.38086C3.28086 20.0746 2.38086 19.1746 2.38086 18.0746V6.07458C2.38086 4.97458 3.28086 4.07458 4.38086 4.07458Z" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M22.3809 6.07458L12.3809 13.0746L2.38086 6.07458" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                            </div>
+                            {{ block.settings.store_email }}
+                          </div>
+                        {% endif %}
+                        {% if block.settings.store_hours != blank %}
+                          <div class="footer_contact_block footer_time_block">
+                            <div class="footer_contact_icon clock-icon">
+                              <svg width="31" height="30" viewBox="0 0 31 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M15.8175 29C23.5542 29 29.826 22.732 29.826 15C29.826 7.26801 23.5542 1 15.8175 1C8.08087 1 1.80908 7.26801 1.80908 15C1.80908 22.732 8.08087 29 15.8175 29Z" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M15.8175 6.6001V15.0001L21.4209 17.8001" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                            </div>
+                            {{ block.settings.store_hours }}
+                          </div>
+                        {% endif %}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              {%- when 'links' -%}
+                {%- assign menu = linklists[block.settings.menu] -%}
+
+                {%- unless menu.empty? -%}
+                  <div class="footer__block-item footer__block-item--links" {{ block.shopify_attributes }}>
+                    {% if menu.title != blank %}
+                      <button class="footer__title heading h3" disabled aria-expanded="false" aria-controls="block-{{ block.id }}" data-action="toggle-collapsible">
+                        <span>{{ menu.title }}</span>
+                        <span class="plus-button"></span>
+                      </button>
+                    {% endif %}
+
+                    <div id="block-{{ block.id }}" class="footer__collapsible">
+                      <div class="footer__collapsible-content">
+                        <ul class="footer__linklist list--unstyled" role="list">
+                          {%- for link in menu.links -%}
+                            <li>
+                              <a href="{{ link.url }}" class="footer__link-item link">{{ link.title }}</a>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                {%- endunless -%}
+
+              {%- when 'newsletter' -%}
+                <div class="footer__block-item footer__block-item--newsletter" {{ block.shopify_attributes }}>
+                  <p class="footer__title heading h3">{{ block.settings.title | escape }}</p>
+
+                  <div class="footer__newsletter-wrapper">
+                    {%- if block.settings.subheading != blank -%}
+                      <div class="footer__newsletter-text rte">{{ block.settings.subheading }}</div>
+                    {%- endif -%}
+
+                    {%- form 'customer', id: 'footer-newsletter', class: 'footer__newsletter-form' -%}
+                      {%- if form.posted_successfully? -%}
+                        <p class="alert alert--success alert--center">{{ 'footer.newsletter.success' | t }}</p>
+                      {%- else -%}
+                        {%- if form.errors -%}
+                          <p class="alert alert--error alert--center">{{ form.errors.messages['email'] }}</p>
+                        {%- endif -%}
+
+                        <input type="hidden" name="contact[tags]" value="newsletter">
+
+                        <div class="form__input-wrapper form__input-wrapper--labelled">
+                          <input type="email" id="footer[{{ section.id }}][contact][email]" name="contact[email]" class="form__field form__field--text" required="">
+                          <label for="footer[{{ section.id }}][contact][email]" class="form__floating-label">{{ 'footer.newsletter.input' | t }}</label>
+                        </div>
+
+                        <button type="submit" class="form__submit form__submit--tight button button--primary">{{ 'footer.newsletter.submit' | t }}</button>
+                      {%- endif -%}
+                    {%- endform -%}
+                  </div>
+
+                  <a href="{{ block.settings.image_url }}" class="footer__image-link">
+                    {%- if block.settings.image != blank -%}
+                      {%- capture image_size -%}{{ block.settings.image_max_width }}x{%- endcapture -%}
+                      <span class="visually-hidden">{{ shop.name }}</span>
+                      <img class="footer__image"
+                           style="max-width: {{ block.settings.image_max_width }}px"
+                           width="{{ block.settings.image.width }}"
+                           height="{{ block.settings.image.height }}"
+                           src="{{ block.settings.image | img_url: image_size, scale: 2 }}"
+                           alt="{{ block.settings.image.alt | default: shop.name | escape }}">
+                    {%- else -%}
+                      <span class="header__logo-text">{{ shop.name }}</span>
+                    {%- endif -%}
+                  </a>
+
+                  {% style %}
+                    {%- if block.settings.image -%}
+                      .footer__image {
+                        max-width: {{ block.settings.mobile_image_max_width }}px !important;
+                      }
+                  
+                      @media screen and (min-width: 641px) {
+                        .footer__image {
+                          max-width: {{ block.settings.image_max_width }}px !important;
+                        }
+                      }
+                    {%- endif -%}
+                  {% endstyle %}
+                  
+                </div>
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      <aside class="footer__aside">
+        {%- if section.settings.show_country_selector and localization.available_countries.size > 1 -%}
+          {%- assign country_selector = true -%}
+        {%- endif -%}
+
+        {%- if section.settings.show_locale_selector and localization.available_languages.size > 1 -%}
+          {%- assign locale_selector = true -%}
+        {%- endif -%}
+
+        <div class="footer__aside-item footer__aside-item--localization {% if country_selector == false and locale_selector == false %}hidden-pocket{% endif %}">
+          {%- if locale_selector or country_selector -%}
+            {%- form 'localization', id: 'localization_form_footer', class: 'footer__localization-form' -%}
+              {%- if locale_selector -%}
+                <div class="footer__localization-form-item">
+                  <input type="hidden" name="locale_code" value="{{ localization.language.iso_code }}">
+                  <span class="visually-hidden">{{ 'footer.general.language' | t }}</span>
+
+                  <div class="value-picker-wrapper">
+                    <button type="button" class="select-button select-button--mini" aria-haspopup="true" aria-expanded="false" aria-controls="footer-locale-picker" data-action="open-value-picker">
+                      {{- localization.language.endonym_name | capitalize -}}
+                      {%- render 'icon', icon: 'arrow-bottom' -%}
+                    </button>
+
+                    <div id="footer-locale-picker" class="value-picker value-picker--small" data-picker-position="top" aria-hidden="true">
+                      {% render 'icon', icon: 'nav-triangle-borderless' %}
+
+                      <div class="value-picker__inner">
+                        <header class="value-picker__header">
+                          <span class="value-picker__title text--strong">{{ 'footer.general.language' | t }}</span>
+                          <button type="button" class="value-picker__close" data-action="close-value-picker" aria-controls="footer-locale-picker" aria-label="{{ 'general.accessibility.close' | t }}">{% render 'icon', icon: 'close' %}</button>
+                        </header>
+
+                        <ul class="value-picker__choice-list" role="list">
+                          {%- for language in localization.available_languages -%}
+                            <li class="value-picker__choice-list-item">
+                              <button type="submit" name="locale_code" class="value-picker__choice-item" value="{{ language.iso_code }}" {% if language.iso_code == localization.language.iso_code %}aria-current="true"{% endif %}>
+                                {{- language.endonym_name | capitalize -}}
+                              </button>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {%- endif -%}
+
+              {%- if country_selector -%}
+                <div class="footer__localization-form-item">
+                  <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
+                  <span class="visually-hidden">{{ 'footer.general.country' | t }}</span>
+
+                  <div class="value-picker-wrapper">
+                    <button type="button" class="select-button select-button--mini" aria-haspopup="true" aria-expanded="false" aria-controls="footer-currency-picker" data-action="open-value-picker">
+                      {{- localization.country.name }} ({{ localization.country.currency.iso_code }} {% if localization.country.currency.symbol %}{{ localization.country.currency.symbol }}{%- endif -%})
+                      {%- render 'icon', icon: 'arrow-bottom' -%}
+                    </button>
+
+                    <div id="footer-currency-picker" class="value-picker value-picker--align-left value-picker--auto value-picker--small" data-picker-position="top" aria-hidden="true">
+                      {% render 'icon', icon: 'nav-triangle-borderless' %}
+
+                      <div class="value-picker__inner value-picker__inner--restrict">
+                        <header class="value-picker__header">
+                          <span class="value-picker__title text--strong">{{ 'footer.general.country' | t }}</span>
+                          <button type="button" class="value-picker__close" data-action="close-value-picker" aria-controls="footer-currency-picker" aria-label="{{ 'general.accessibility.close' | t }}">{% render 'icon', icon: 'close' %}</button>
+                        </header>
+
+                        <ul class="value-picker__choice-list" role="list">
+                          {%- for country in localization.available_countries -%}
+                            <li class="value-picker__choice-list-item">
+                              <button type="submit" name="country_code" class="value-picker__choice-item" value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}aria-current="true"{% endif %}>
+                                {{- country.name }} ({{ country.currency.iso_code }} {% if country.currency.symbol %}{{ country.currency.symbol }}{%- endif -%})
+                              </button>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {%- endif -%}
+            {%- endform -%}
+          {%- endif -%}
+
+          {%- capture copyright_info -%}© copyright {{ 'now' | date: '%Y' }} <a href="/">{{ shop.name }}</a> | All rights reserved{%- endcapture -%}
+          <p class="hidden-pocket footer-copyright">{{ copyright_info }}</p>
+        </div>
+
+        {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+          <div class="footer__aside-item footer__aside-item--payment">
+            <p class="footer__aside-title">{{ 'footer.general.we_accept' | t }}</p>
+
+            <div class="payment-list">
+              {% for type in shop.enabled_payment_types %}
+                {{ type | payment_type_svg_tag: class: 'payment-list__item' }}
+              {% endfor %}
+            </div>
+          </div>
+        {%- endif -%}
+
+        <div class="footer__aside-item footer__aside-item--copyright hidden-lap-and-up">
+          <p class="footer-copyright">{{ copyright_info }}</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</footer>
+
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment icons",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Language selector",
+      "info": "To add a language, go to your [language settings.](/admin/settings/languages)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_locale_selector",
+      "label": "Show language selector",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Country/region selector",
+      "info": "To add a country/region, go to your [currency settings.](/admin/settings/payments)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_country_selector",
+      "label": "Show country/region selector",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "About our store"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Use this text area to tell your customers about your brand and vision. You can change it in the theme editor.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_social_media",
+          "label": "Show social media",
+          "info": "Make sure to have properly configured your social media in the theme settings.",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_follow_on_shop",
+          "label": "Show Follow on Shop",
+          "info": "To allow customers to follow your store on the Shop app from your storefront, Shop Pay must be enabled. [Learn more](https://help.shopify.com/manual/online-store/themes/customizing-themes/follow-on-shop)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "contact_information",
+      "name": "Contact Information",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "About our store"
+        },
+        {
+          "id": "store_location",
+          "type": "richtext",
+          "label": "Store Location"
+        },
+        {
+          "id": "store_phone",
+          "type": "richtext",
+          "label": "Store Phone"
+        },
+        {
+          "id": "store_email",
+          "type": "richtext",
+          "label": "Store Email"
+        },
+        {
+          "id": "store_hours",
+          "type": "richtext",
+          "label": "Store Hours"
+        }
+      ]
+    },
+    {
+      "type": "links",
+      "name": "Links",
+      "settings": [
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "info": "This menu won't show dropdown items."
+        }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Customers who subscribe will have their email address added to the \"accepts marketing\" [customer list](/admin/customers?query=&accepts_marketing=1)."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Newsletter"
+        },
+        {
+          "type": "richtext",
+          "id": "subheading",
+          "label": "Subheading",
+          "default": "<p>A short sentence describing what someone will receive by subscribing</p>"
+        },
+        {
+          "type": "header",
+          "content": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "400 x 120px .png recommended"
+        },
+        {
+          "type": "url",
+          "id": "image_url",
+          "label": "Image Link"
+        },
+        {
+          "type": "range",
+          "id": "image_max_width",
+          "min": 50,
+          "max": 500,
+          "step": 5,
+          "unit": "px",
+          "label": "Image width",
+          "default": 140
+        },
+        {
+          "type": "range",
+          "id": "mobile_image_max_width",
+          "min": 50,
+          "max": 500,
+          "step": 5,
+          "unit": "px",
+          "label": "Mobile image width",
+          "default": 100
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "text",
+        "settings": {}
+      },
+      {
+        "type": "links",
+        "settings": {
+          "menu": "footer"
+        }
+      },
+      {
+        "type": "newsletter",
+        "settings": {}
+      }
+    ]
+  }
+}
+{% endschema %}

@@ -1,0 +1,156 @@
+<div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+  {%- render 'icon', icon: 'nav-triangle-borderless' -%}
+
+  <div class="mobile-menu__inner">
+    <div class="mobile-menu__panel">
+      <div class="mobile-menu__section mobile-menu__section_list">
+        <nav class="nav_bar navigation_menu_new">
+          <div class="nav_bar_inner">
+            <div class="container">
+              <ul class="nav_bar_linklist list--unstyled" data-type="menu" role="list">
+                {%- assign main_menu_handle = section.settings.navigation_menu | downcase -%}
+                {%- assign main_menu = menus[main_menu_handle] -%}
+                  {%- for link in main_menu.links -%}
+                    {%- assign has_nested_menu = false -%}
+                    {%- for block in section.blocks -%}
+                      {%- if block.type == 'nested_link_menu' and link.title == block.settings.nested_link_menu_item -%}
+                        {%- assign has_nested_menu = true -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                    <li class="nav_bar_item {{ link.title | handle }} {% if has_nested_menu %}has-nested-menu{% else %}no-nested-menu{% endif %}" data-id="menu-{{ forloop.index }}">
+                      <a href="{{ link.url }}" class="nav_bar__link link">
+                        {{- link.title -}}
+                      </a>
+                      {%- for block in section.blocks -%}
+                        {%- if block.type == 'nested_link_menu' and link.title == block.settings.nested_link_menu_item -%}
+                           {%- assign has_nested_menu = true -%}
+                          {%- assign sub_menu_handle = block.settings.menus_handels_name | downcase -%}
+                          {%- assign sub_menu = menus[sub_menu_handle] -%}
+                          {%- if sub_menu.links.size > 0 -%}
+                            <div class="sub_menu_wrap">
+                              <ul class="sub_menu">
+                                <li class="colse_sub_menu">{{- sub_menu.title -}}</li>
+                                {%- for sub_link in sub_menu.links -%}
+                                  <li class="sub_menu_item ">
+                                    <a href="{{ sub_link.url }}" class="sub_menu_link link">
+                                      {{- sub_link.title -}}
+                                    </a>
+                                    {%- if sub_link.links.size > 0 -%}
+                                      <ul class="nested_sub_menu">
+                                        <li class="colse_nested_sub_menu">{{- sub_link.title -}}</li>
+                                        {%- for nested_link in sub_link.links -%}
+                                          <li class="nested_sub_menu_item">
+                                            <a href="{{ nested_link.url }}" class="nested_sub_menu_link link">
+                                              {{- nested_link.title -}}
+                                            </a>
+                                            {%- if nested_link.links.size > 0 -%}
+                                              <ul class="third_level_sub_menu">
+                                                <li class="colse">{{- nested_link.title -}}</li>
+                                                {%- for third_link in nested_link.links -%}
+                                                  <li class="third_level_sub_menu_item">
+                                                    <a href="{{ third_link.url }}" class="third_level_sub_menu_link link">
+                                                      {{- third_link.title -}}
+                                                    </a>
+                                                  </li>
+                                                {%- endfor -%}
+                                              </ul>
+                                            {%- endif -%}
+                                          </li>
+                                        {%- endfor -%}
+                                      </ul>
+                                    {%- endif -%}
+                                  </li>
+                                {%- endfor -%}
+                              </ul>
+                            </div>
+                          {%- endif -%}
+                        {%- endif -%}
+                      {%- endfor -%}
+
+                      {%- if has_nested_menu == false and link.links.size > 0 -%}
+                        <div class="sub_menu_wrap sub_menu_wrap_defualt pujan">
+                          <ul class="sub_menu">
+                            <li class="colse_sub_menu">{{- link.title -}}</li>
+                            {%- for sub_link in link.links -%}
+                              <li class="sub_menu_item">
+                                <a href="{{ sub_link.url }}" class="sub_menu_link link">
+                                  {{- sub_link.title -}}
+                                </a>
+                                {%- if sub_link.links.size > 0 -%}
+                                  <ul class="nested_sub_menu">
+                                    <li class="colse_nested_sub_menu">{{- sub_link.title -}}</li>
+                                    {%- for nested_link in sub_link.links -%}
+                                      <li class="nested_sub_menu_item">
+                                        <a href="{{ nested_link.url }}" class="nested_sub_menu_link link">
+                                          {{- nested_link.title -}}
+                                        </a>
+                                      </li>
+                                    {%- endfor -%}
+                                  </ul>
+                                {%- endif -%}
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                        </div>
+                      {%- endif -%}
+                    </li>
+                  {%- endfor -%}
+              </ul>
+            </div>
+          </div>
+        </nav>
+      </div>
+     {%- if shop.customer_accounts_enabled -%}
+        <div class="mobile-menu__section mobile-menu__section--loose header_contact_info mobile_header_login_info">
+          {%- if shop.customer_accounts_enabled -%}
+            <div class="header__action-item header__action-item--account">
+              {%- if customer -%}
+                <span class="header__action-item-title hidden-pocket hidden-lap hidden-desk">{{ 'header.general.welcome' | t: first_name: customer.first_name | truncate: 20 }}</span>
+              {%- else -%}
+                <span class="header__action-item-title hidden-pocket hidden-lap hidden-desk">{{ 'header.general.login' | t }}</span>
+              {%- endif -%}
+
+              <div class="header__action-item-content">
+                  
+                <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="header__action-item-link header__account-icon icon-state" aria-label="{{ 'header.general.account' | t }}">
+                  <span class="icon-state__primary">{%- render 'icon', icon: 'account' -%}</span>
+                </a>
+
+                <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="header__action-item-link hidden-pocket hidden-lap hidden-desk">
+                  {{- 'header.general.account' | t -}}
+                </a>
+              </div>
+            </div>
+          {%- endif -%}
+          <p class="mobile-menu__section-title heading h5">Login / Signup</p>
+        </div>
+      {%- endif -%}
+      
+     {%- if section.settings.navigation_phone_number != blank or section.settings.navigation_email != blank -%}
+        <div class="mobile-menu__section mobile-menu__section--loose header_contact_info">
+          {%- if section.settings.navigation_phone_number != blank -%}
+            <div class="mobile-menu__help-wrapper">
+              {%- render 'icon', icon: 'bi-phone' -%}
+              <span>{{ section.settings.navigation_phone_number | escape }}</span>
+            </div>
+          {%- endif -%}
+  
+          {%- if section.settings.navigation_email != blank -%}
+            <div class="mobile-menu__help-wrapper">
+              {%- render 'icon', icon: 'bi-email' -%}
+              <a href="mailto:{{ section.settings.navigation_email }}">{{ section.settings.navigation_email | escape }}</a>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+  
+      {%- capture social_media -%}{% render 'social-media', show_social_media_name: section.settings.show_social_media_name %}{%- endcapture -%}
+  
+      {%- if section.settings.show_navigation_social_media and social_media != blank -%}
+        <div class="mobile-menu__section mobile-menu__section--loose social_media">
+          {{- social_media -}}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>

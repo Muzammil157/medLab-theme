@@ -1,0 +1,281 @@
+{% comment %}
+  {%- if shop.metafields.ACPTiered.EnableDisable -%}
+   product is for product json {requird}
+   badge true for showing saving message only
+   location for show saving message on product page
+        {%- render 'ac-as-low-as', product: product ,badge:true,location:'product' -%}
+
+          {%- else -%}
+{% endcomment %}
+{% assign customerTag = '' %}
+{% assign checkAutTag = false %}
+{% assign tier_range = false %}
+{% assign active_market_handle = localization.market.handle %}
+
+{% assign tempCutomerProduct = product.metafields.ACPTiered.CustomerTiers.value | default: 'string' %}
+
+{% if tempCutomerProduct contains 'string' %}
+  {% assign ProductTags = shop.metafields.ACPTiered.CustomerTiersAllProducts.value | default: null %}
+  {% if ProductTags == null %}
+    {% assign ProductTags = shop.metafields.ACPTiered.CustomerTiersAllProducts %}
+  {% endif %}
+{% else %}
+  {% assign ProductTags = product.metafields.ACPTiered.CustomerTiers.value | default: null %}
+  {% if ProductTags == null %}
+    {% assign ProductTags = product.metafields.ACPTiered.CustomerTiers %}
+  {% endif %}
+{% endif %}
+
+{% assign ProductTags = ProductTags | map: 'tag' %}
+{% assign _CustTags = customer.tags %}
+{% assign _ShopTags = shop.metafields.ACPTiered.Tags.value.Tags %}
+{% assign newCustomerTagList = '' %}
+
+{% for _tag in _ShopTags %}
+  {% if _CustTags contains _tag %}
+    {% assign newCustomerTagList = newCustomerTagList | append: ',' | append: _tag %}
+  {% endif %}
+{% endfor %}
+
+{% assign newCustomerTagList = newCustomerTagList | split: ',' %}
+
+{% for tag in newCustomerTagList %}
+  {% if tag contains 'acp_' %}
+  {% else %}
+    {% if ProductTags contains tag %}
+      {% assign checkAutTag = true %}
+      {% assign customerTag = tag %}
+      {% break %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+
+{% if checkAutTag == false %}
+  {% for tag in customer.tags %}
+    {% if tag contains 'acp_' %}
+      {% assign customerTag = tag %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+{% if tempCutomerProduct contains 'string'
+  or product.metafields.ACPTiered.CustomerTiers.value[0].tier.status == false
+%}
+  {% assign tempCustomerTier = shop.metafields.ACPTiered.CustomerTiersAllProducts.value
+    | where: 'tag', customerTag
+    | default: null
+  %}
+{% else %}
+  {% assign tempCustomerTier = product.metafields.ACPTiered.CustomerTiers.value
+    | where: 'tag', customerTag
+    | default: null
+  %}
+{% endif %}
+
+{% if customerTag != '' and tempCustomerTier %}
+  {% assign AllTiersShow = tempCustomerTier[0].tier | default: 'string' %}
+{% else %}
+  {% assign tempNormalTierProduct = product.metafields.ACPTiered.NormalTiers.value | default: 'string' %}
+  {% assign tempNormalMarketTier = 'string' %}
+  {% assign tempNormalMarketTierAll = 'string' %}
+
+  {% if tempNormalTierProduct != 'string' %}
+    {% for tier_market in tempNormalTierProduct %}
+
+  {% if tier_market.DiscountAppliedON != "Point_of_Sale" %}
+      {% if tier_market.marketRegion contains active_market_handle and tier_market.status %}
+        {% assign tempNormalMarketTier = tier_market %}
+      {% elsif tier_market.marketRegion == blank and tier_market.status %}
+        {% assign tempNormalMarketTierAll = tier_market %}
+      {% endif %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+
+  {% if tempNormalMarketTier != 'string' %}
+    {% assign tempNormalTierProduct = tempNormalMarketTier | default: 'string' %}
+  {% elsif tempNormalMarketTierAll != 'string' %}
+    {% assign tempNormalTierProduct = tempNormalMarketTierAll | default: 'string' %}
+  {% endif %}
+
+
+
+  {% if tempNormalTierProduct contains 'string' or tempNormalTierProduct.status == false %}
+    {% assign AllTiersShow = shop.metafields.ACPTiered.NormalTiersAllProducts.value | default: 'string' %}
+
+    {% assign tempNormalMarketTier = 'string' %}
+    {% assign tempNormalMarketTierAll = 'string' %}
+
+
+    {% if AllTiersShow != 'string' %}
+      {% for tier_market in AllTiersShow %}
+        {% if tier_market.marketRegion contains active_market_handle and tier_market.status %}
+          {% assign tempNormalMarketTier = tier_market %}
+        {% elsif tier_market.marketRegion == blank and tier_market.status %}
+          {% assign tempNormalMarketTierAll = tier_market %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+
+    {% if tempNormalMarketTier != 'string' %}
+      {% assign AllTiersShow = tempNormalMarketTier %}
+    {% elsif tempNormalMarketTierAll != 'string' %}
+      {% assign AllTiersShow = tempNormalMarketTierAll | default: 'string' %}
+    {% endif %}
+  {% else %}
+    {% assign AllTiersShow = tempNormalTierProduct | default: 'string' %}
+  {% endif %}
+{% endif %}
+
+
+{% if AllTiersShow[0].entity_type == 'variants' %}
+  {% assign AllTiersShow = AllTiersShow[0] %}
+  {% if AllTiersShow.entity_type == 'variants' %}
+    {% assign variant_tier_single = null %}
+    {% assign final_index = null %}
+
+    {% for variantid in AllTiersShow.variant_ids %}
+      {% assign variantidNum = variantid | plus: 0 %}
+      {% assign selected_variant_id = product.selected_or_first_available_variant.id | plus: 0 %}
+      {% if selected_variant_id == variantidNum %}
+        {% assign final_index = forloop.index0 %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+    {% if final_index != null %}
+      {% assign lastTier = AllTiersShow.tier_values[final_index] | last %}
+      {% assign tier_min = AllTiersShow.tier_min[final_index] | last %}
+      {% assign variant_price = 0 %}
+      {% assign variant_price = product.price %}
+      {% assign discount_type = AllTiersShow.discount_type[final_index] %}
+      {% assign status = AllTiersShow.status[final_index] %}
+      {% assign start_date = AllTiersShow.start_date[final_index] | date: '%s' %}
+      {% assign end_date = AllTiersShow.end_date[final_index] | date: '%s' %}
+    {% endif %}
+
+  {% elsif AllTiersShow != null and AllTiersShow != 'string' %}
+    {% comment %}
+      Handle case where AllTiersShow is an array of objects.
+      We expect each item.variant_ids to be an array (or a single id in some cases).
+    {% endcomment %}
+
+    {% assign variant_tier_single = null %}
+
+    {% for item in AllTiersShow %}
+      {% comment %}
+        item.variant_ids might be an array — use 'contains' to check membership.
+      {% endcomment %}
+      {% if item.variant_ids contains product.selected_or_first_available_variant.id %}
+        {% assign variant_tier_single = item %}
+        {% break %}
+      {% endif %}
+
+      {% comment %}
+        fallback: item.variant_id (singular) matches
+      {% endcomment %}
+
+      {% if item.variant_ids == product.selected_or_first_available_variant.id %}
+        {% assign variant_tier_single = item %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+
+    {% if variant_tier_single != null %}
+      {% assign AllTiersShow = variant_tier_single %}
+    {% endif %}
+  {% endif %}
+{% else %}
+  {% assign lastTier = AllTiersShow.tier_values | last %}
+  {% assign tier_min = AllTiersShow.tier_min | last  %}
+  {% assign variant_price = 0 %}
+  {% assign variant_price = product.price %}
+  {% assign discount_type = AllTiersShow.discount_type %}
+  {% assign status = AllTiersShow.status %}
+  {% assign start_date = AllTiersShow.start_date | date: '%s' %}
+  {% assign end_date = AllTiersShow.end_date | date: '%s' %}
+{% endif %}
+{% assign today_date = 'now' | date: '%s' %}
+{% assign condition1 = false -%}
+{%- assign condition2 = false -%}
+{%- assign condition3 = false %}
+{%- assign condition4 = false %}
+{%- assign condition5 = true %}
+{%- assign condition6 = false %}
+
+{% if start_date -%}
+  {%- if today_date > start_date %}{% assign condition1 = true %}{% endif -%}
+{%- else -%}
+  {%- assign condition1 = true -%}
+{%- endif %}
+{% if end_date -%}
+  {%- if today_date < end_date %}{% assign condition2 = true %}{% endif -%}
+{%- else -%}
+  {%- assign condition2 = true -%}
+{%- endif %}
+{% if status %}{% assign condition3 = true %}{% endif %}
+{% if tier_min == 1 or tier_min == '1' %}{% assign condition4 = true %}{% endif %}
+{% comment %} {{ AllTiersShow }} {% endcomment %}
+
+
+
+{% if condition1 and condition2 and condition3 %}
+  {% assign tempPrice = 0 %}
+
+
+  {% if discount_type == 'percentage' %}
+    {% assign tier_range = lastTier | append: '%' %}
+    {% assign lastTier = lastTier | divided_by: 100.00 | round: 2 %}
+    {% assign originalPriceCut_ = variant_price | times: lastTier %}
+    {% assign tempPrice = variant_price | minus: originalPriceCut_ %}
+  {% elsif discount_type == 'fixed' %}
+    {% assign tier_range = lastTier | times: 100 | money %}
+    {% assign lastTier = lastTier | times: 100 %}
+    {% assign originalPriceCut_ = variant_price | minus: lastTier %}
+    {% assign tempPrice = variant_price | minus: lastTier %}
+  {% elsif discount_type == 'fixed_price' %}
+    {% assign tier_range = lastTier | times: 100 | money %}
+    {% assign lastTier = lastTier | times: 100 %}
+    {% assign tempPrice = lastTier %}
+  {% endif %}
+  {% if tempPrice < variant_price %}
+    {% assign variant_price = tempPrice %}
+  {% endif %}
+{% else %}
+  {% assign variant_price = product.price_min %}
+{% endif %}
+
+
+  {% assign Font_size = "14px;" %}
+
+
+{% if variant_price <= 0 or product.price == variant_price %}
+  {% if product.compare_at_price > variant_price %}
+    <span class="ac-discount compare_at_price">
+        {% comment %}  {% endcomment %}
+      <span class="price price--highlight" {% if font_size  %} style="font-size: {{Font_size }}"{% endif %}>
+        {{ product.price | money }}
+      </span>
+
+      <span class="price price--compare" {% if font_size  %} style="font-size: {{Font_size }}"{% endif %}>
+        <span>{{ product.compare_at_price | money }}</span>
+      </span>
+    </span>
+  {% else %}
+    <span class="ac-discount normal">
+      <span class="price " {% if font_size  %} style="font-size: {{Font_size }}"{% endif %}>
+        <span>{{ product.price | money }}</span>
+      </span>
+    </span>
+  {% endif %}
+{% else %}
+  <span class="ac-discount ">
+    <span class="price price--highlight" {% if font_size  %} style="font-size: {{Font_size }}"{% endif %}>
+      {{ variant_price | money }}
+    </span>
+
+    <span class="price price--compare" {% if font_size  %} style="font-size: {{Font_size }}"{% endif %}>
+      <span>{{ product.price | money }}</span>
+    </span>
+    </span>
+{% endif %}

@@ -1,0 +1,87 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "settings": {
+        "background": "#0873b9",
+        "text_color": "#ffffff",
+        "text": "Free shipping on orders over $99",
+        "text_position": "center",
+        "link": "",
+        "phone_text": "<p><a href=\"tel:+1 (800) 660-5998\" title=\"tel:+1 (800) 660-5998\">+1 (800) 660-5998<\/a><\/p>",
+        "show_newsletter": true,
+        "newsletter_button": "Subscribe & Save",
+        "subscribe_background": "#ffffff",
+        "subscribe_text": "#333333",
+        "newsletter_title": "Subscribe & Save",
+        "newsletter_content": "<p>Join our community for exclusive offers, product updates, and expert tips. Stay informed and save on your next purchase!<\/p>"
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "nested_link_menu_APBgzb": {
+          "type": "nested_link_menu",
+          "settings": {
+            "nested_link_menu_item": "Lab Supplies",
+            "menus_handels_name": "lab-supplies"
+          }
+        },
+        "nested_link_menu_VfeCNr": {
+          "type": "nested_link_menu",
+          "settings": {
+            "nested_link_menu_item": "Medical Supplies",
+            "menus_handels_name": "medical-supplies"
+          }
+        },
+        "nested_link_menu_h4jeVY": {
+          "type": "nested_link_menu",
+          "settings": {
+            "nested_link_menu_item": "Carrier Oils",
+            "menus_handels_name": "carrier-oils"
+          }
+        },
+        "nested_link_menu_iCzzEK": {
+          "type": "nested_link_menu",
+          "disabled": true,
+          "settings": {
+            "nested_link_menu_item": "Pet & Vet Supplies",
+            "menus_handels_name": "pet-vet-supplies"
+          }
+        }
+      },
+      "block_order": [
+        "nested_link_menu_APBgzb",
+        "nested_link_menu_VfeCNr",
+        "nested_link_menu_h4jeVY",
+        "nested_link_menu_iCzzEK"
+      ],
+      "settings": {
+        "enable_sticky_header": true,
+        "logo": "shopify:\/\/shop_images\/Logo.svg",
+        "logo_max_width": 170,
+        "mobile_logo_max_width": 120,
+        "show_locale_selector": false,
+        "show_country_selector": false,
+        "navigation_menu": "main-menu",
+        "secondary_navigation": "secondary-menu",
+        "navigation_mobile_menu": "main-menu",
+        "desktop_navigation_layout": "inline",
+        "desktop_navigation_open_trigger": "hover",
+        "show_navigation_social_media": true,
+        "navigation_phone_number": "Call us +1 (800) 660-5998",
+        "navigation_email": "customerservice@medlabsupply.com",
+        "show_condensed_search": true,
+        "show_search_filter": true,
+        "search_menu": "",
+        "show_search_menu_title": false
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

@@ -1,0 +1,38 @@
+<div class="section">
+  {% if section.settings.edge_to_edge %}
+    <div class="section-devider"></div>
+  {% else %}
+    <div class="container">
+      <div class="section-devider"></div>
+    </div>
+  {% endif %}
+</div>
+
+{% style %}
+  
+.section-devider {
+  width: 100%;
+  height: 1px;
+  background: var(--border-color);
+}
+  
+{% endstyle %}
+
+{% schema %}
+  {
+    "name": "Section Devider",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "edge_to_edge",
+        "label": "Full-width",
+        "default": true
+      }
+    ],
+    "presets": [
+      {
+        "name": "Section Devider"
+      }
+    ]
+  }
+{% endschema %}

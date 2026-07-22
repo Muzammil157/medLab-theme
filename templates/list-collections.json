@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collections-list",
+      "settings": {
+        "collections_to_show": "all",
+        "collection_linklist": "",
+        "show_collection_title": true,
+        "show_collection_overlay": false,
+        "collection_overlay_opacity": 20
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

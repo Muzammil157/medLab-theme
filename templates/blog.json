@@ -1,0 +1,57 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-blog",
+      "blocks": {
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "title": "Stay Updated with the Latest Blogs!",
+            "content": "<p>Subscribe to our newsletter and be the first to receive notifications about new blog posts, exciting updates, and valuable insights. Stay informed, stay ahead directly in your inbox!<\/p>",
+            "subtext": "100% free, Unsubscribe any time!",
+            "background": "#f5f6f9",
+            "text": "#181d20"
+          }
+        },
+        "featured_posts_LEqarp": {
+          "type": "featured_posts",
+          "settings": {
+            "title": "Popular posts",
+            "show_ranking": true,
+            "show_category": true,
+            "show_date": true,
+            "article_1": "our-blogs\/boost-your-immune-system-naturally-with-maca-root",
+            "article_2": "our-blogs\/understanding-mask-ratings-and-protections",
+            "article_3": "our-blogs\/advantages-of-ready-to-sterilize-stoppers-and-dual-tone-flip-top-seals",
+            "article_4": "our-blogs\/cleanroom-gowning-materials-for-your-controlled-environment",
+            "article_5": "our-blogs\/what-s-new-at-medlab-supply-july-2019-edition"
+          }
+        },
+        "social-media": {
+          "type": "social_media",
+          "settings": {
+            "title": "Follow us",
+            "show_rss": true
+          }
+        }
+      },
+      "block_order": [
+        "newsletter",
+        "featured_posts_LEqarp",
+        "social-media"
+      ],
+      "settings": {
+        "articles_per_page": 12,
+        "highlight_first_article": true,
+        "show_tags": true,
+        "show_category": true,
+        "show_author": true,
+        "show_date": true,
+        "show_excerpt": false
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

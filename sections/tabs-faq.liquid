@@ -1,0 +1,251 @@
+<div class="section">
+  <div class="container">
+    
+    <header class="section__header page__header--stack">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="section__title heading h3">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.content != blank -%}
+        <div class="section__description rte">
+          {{ section.settings.content }}
+        </div>
+      {%- endif -%}
+    </header>
+
+    <div class="faqs-blocks">
+      
+      <div class="faqs-tabs">
+        {%- assign categories_blocks = section.blocks | where: 'type', 'category' -%}
+        {%- for block in categories_blocks -%}
+          <a class="faqs-tab" href="#tab_{{ block.id }}">{{ block.settings.faqs_category }}</a>
+        {%- endfor -%}
+      </div>
+      
+      <div class="faqs-tabs-questions">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'category' -%}
+              <div id="tab_{{ block.id }}" class="faqs-category">
+                <div class="faqs-category-title">{{ block.settings.faqs_category | escape }}</div>
+                <div class="faqs-category-content">{{ block.settings.faqs_content }}</div>
+              </div>
+            {%- when 'question' -%}
+              <div class="faq__item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <div class="faq__item-wrapper">
+                  <button class="faq__question heading h4" data-action="toggle-collapsible" aria-expanded="false" aria-controls="block-{{ block.id }}" itemprop="name">{{ block.settings.faqs_title }} <span class="plus-button plus-button--large"></span></button>
+  
+                  <div id="block-{{ block.id }}" class="faq__answer-wrapper" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div class="faq__answer rte" itemprop="text">
+                      {{ block.settings.faqs_text }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+<script>
+  $(document).ready(function () {
+    var t = $(".faqs-tabs-questions");
+    function o() {
+      t.each(function () {
+        var t = $(this).attr("id"),
+            o = $('.faqs-tabs a[href="#' + t + '"]');
+        $(this).offset().top - $(window).height() / 2 < $(window).scrollTop() && $(this).offset().top + $(this).height() - $(window).height() / 2 > $(window).scrollTop() ? o.addClass("active-section") : o.removeClass("active-section");
+      });
+    }
+    $(".faqs-tabs").on("click", "a", function (t) {
+      var o;
+      t.preventDefault(), (o = $(this.hash)), $("body,html").animate({ scrollTop: o.offset().top - 225 }, 800);
+    }),
+    $(window).on("scroll", function () {
+      o();
+    }),
+    o();
+  });
+</script>
+
+<script>
+  document.querySelectorAll('.faqs-category').forEach(category => {
+    const previousFaqItem = category.previousElementSibling;
+    if (previousFaqItem && previousFaqItem.classList.contains('faq__item')) {
+        previousFaqItem.classList.add('last-before-category');
+    }
+  });
+
+</script>
+
+{% style %}
+
+.faqs-blocks {
+  display: grid;
+  grid-template-columns: 28% 68%;
+  gap: 4%;
+}
+
+.faqs-tabs {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 0px;
+  height: fit-content;
+  position: sticky;
+  top: 25%;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.faqs-tabs .faqs-tab:not(:last-child) {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.faqs-tabs .faqs-tab {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--accent-color);
+  padding: 10px 20px;
+  width: 100%;
+}
+
+.faqs-tabs-questions .faqs-category {
+  padding: 20px 30px 30px;
+  border: 1px solid var(--border-color);
+  border-bottom: none;
+  border-radius: 12px 12px 0px 0px;
+  background: #f5f6f9;
+}
+
+.faqs-tabs-questions .faqs-category:not(:first-child) {
+  margin-top: 60px;
+}
+
+.faqs-tabs-questions .faqs-category-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+.faqs-category-content {
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 600px;
+}
+  
+.faq__item.last-before-category, 
+.faqs-tabs-questions .faq__item:last-child {
+  border-radius: 0px 0px 12px 12px;
+}
+
+@media (max-width:999px) {
+  .faqs-blocks {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .faqs-tabs {
+    display: none;
+  }
+  .faqs-tabs-questions .faqs-category:not(:first-child) {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width:640px) {
+  .faqs-tabs-questions .faqs-category:not(:first-child) {
+    margin-top: 20px;
+  }
+  .faqs-tabs-questions .faqs-category {
+    padding: 10px 15px 15px;
+  }
+  .faqs-tabs-questions .faqs-category-title {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .faqs-category-content {
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .faq__item {
+    padding: 10px 15px;
+  }
+  .faq__question {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .faq__answer {
+    font-size: 14px;
+  }
+}
+
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Tabing FAQ's",
+  "tag": "section",
+  "class": "custom-faq-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Frequently Asked Questions",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "default": "<p>Find quick answers to your questions about orders, shipping, returns, and product support for a seamless shopping experience.</p>",
+      "label": "Content"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "text",
+          "id": "faqs_category",
+          "default": "FAQ's Category",
+          "label": "Category"
+        },
+        {
+          "type": "richtext",
+          "id": "faqs_content",
+          "default": "<p>FAQ's Content</p>",
+          "label": "FAQ's Content"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "faqs_title",
+          "label": "FAQ's Question",
+          "default": "Faq's Question"
+        },
+        {
+          "type": "richtext",
+          "id": "faqs_text",
+          "label": "FAQ's Answer",
+          "default": "<p>Use this text to answer questions in as much detail as possible for your customers.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tabing FAQ's"
+    }
+  ]
+}
+{% endschema %}

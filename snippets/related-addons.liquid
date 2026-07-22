@@ -1,0 +1,57 @@
+{% comment %}
+  Related Add-ons widget
+  Usage: {% render 'related-addons', product: product %}
+  Reads: product.metafields.custom.related_products (list of product references)
+{% endcomment %}
+
+{% assign related_items = product.metafields.custom.related_products.value %}
+
+{% if related_items and related_items.size > 0 %}
+  <div class="related-addons" data-related-addons>
+    <p class="related-addons__heading">Add these with it</p>
+
+    <ul class="related-addons__list" role="list">
+      {% for item in related_items %}
+        {% assign variant = item.selected_or_first_available_variant %}
+        {% assign is_available = variant.available %}
+
+        <li class="related-addons__row{% unless is_available %} related-addons__row--soldout{% endunless %}">
+          <label class="related-addons__label">
+            <input
+              type="checkbox"
+              class="related-addons__checkbox"
+              data-variant-id="{{ variant.id }}"
+              data-variant-price="{{ variant.price }}"
+              {% unless is_available %}disabled{% endunless %}
+            >
+
+            <span class="related-addons__thumb">
+              {% if item.featured_image %}
+                <img
+                  src="{{ item.featured_image | image_url: width: 120 }}"
+                  alt="{{ item.featured_image.alt | default: item.title | escape }}"
+                  width="60"
+                  height="60"
+                  loading="lazy"
+                >
+              {% endif %}
+            </span>
+
+            <span class="related-addons__info">
+              <span class="related-addons__title">{{ item.title }}</span>
+              {% if is_available %}
+                <span class="related-addons__price">{{ variant.price | money }}</span>
+              {% else %}
+                <span class="related-addons__status">Sold out</span>
+              {% endif %}
+            </span>
+          </label>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <p class="related-addons__subtotal" data-related-addons-subtotal hidden>
+      Add-ons subtotal: <span data-related-addons-subtotal-amount></span>
+    </p>
+  </div>
+{% endif %}

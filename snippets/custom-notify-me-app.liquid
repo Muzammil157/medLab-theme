@@ -1,0 +1,20 @@
+<script
+  id="ReStock-config"
+>
+    var _ReStockConfig = window._ReStockConfig || {};
+    {{  }}
+    _ReStockConfig.baseUrl = 'https://api-restock.hengam.io'; _ReStockConfig.sdkUrl = 'https://cdn.hengam.io/restock-alerts-sdk.js'; _ReStockConfig.templateName = {{ template.name | json }}; _ReStockConfig.isHomePage = _ReStockConfig.templateName === 'index'; _ReStockConfig.isCollectionPage = ['collection', 'search', 'page'].includes(_ReStockConfig.templateName);
+    {{  }}
+    function createRestockScript() {const restockSdkElement = document.createElement('script'); restockSdkElement.setAttribute('defer', 'defer'); restockSdkElement.src = _ReStockConfig.sdkUrl; document.body.appendChild(restockSdkElement);}
+    {{  }}
+    {%- if product -%}
+        _ReStockConfig.product = {id : {{ product.id | json }}, title : {{ product.title | json }}, handle : {{ product.handle | json }}, available : {{ product.available | json }}, featured_image : {{ product.featured_image | json }}, images : {{ product.images | json }}, price : {{ product.price | json }}, compare_at_price: {{ product.compare_at_price | json }}, vendor : {{ product.vendor | json }},selling_plan_groups: {{ product.selling_plan_groups | json }}, variants: [{%- for variant in product.variants -%} {id: {{ variant.id | json }}, title: {{ variant.title | json }}, available: {{ variant.available | json }}, featured_image: {{ variant.featured_image | json }}, name: {{ variant.name | json }}, price: {{ variant.price | json }}, compare_at_price: {{ variant.compare_at_price | json }}, inventory_management: {{ variant.inventory_management | json }}, sku: {{ variant.sku | json }}}, {%- endfor -%}]}
+        {{  }}
+    {%- endif -%}
+    {{  }}
+    try {
+    const url = new URL(window.location);
+    const searchParams = url.searchParams;
+    const shopDomain = searchParams.get('SHOP_DOMAIN') ?? window.location.host;
+    fetch(`${_ReStockConfig.baseUrl}/account/settings/sdk-config/${shopDomain}`).then(response => response.json()).then(data => {if (!data.app_enabled) return;if (_ReStockConfig.isCollectionPage) {   if (data.ui_style.notify_me_styles.find(config => config.page === 'COLLECTION_PAGE').inline_display_mode === 'NOT_DISPLAYED' &&   data.pre_order.collection_page.ui_styles.display_mode === 'NOT_DISPLAYED')   return; }if (_ReStockConfig.isHomePage) {   if (data.ui_style.notify_me_styles.find(config => config.page === 'LANDING_PAGES').inline_display_mode === 'NOT_DISPLAYED' &&   data.pre_order.landing_page.ui_styles.display_mode === 'NOT_DISPLAYED')   return; }_ReStockConfig = { ..._ReStockConfig, ...data };createRestockScript();}).catch(err => createRestockScript());} catch(error){createRestockScript();}
+</script>

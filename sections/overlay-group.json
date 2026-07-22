@@ -1,0 +1,39 @@
+{
+  "type": "custom.overlay",
+  "name": "Overlay group",
+  "sections": {
+    "popups": {
+      "type": "popups",
+      "blocks": {
+        "newsletter_xLCDPA": {
+          "type": "newsletter",
+          "settings": {
+            "show_only_on_index": true,
+            "show_only_for_visitors": false,
+            "show_only_once": false,
+            "title": "Sign Up For Our Newsletter",
+            "content": "<p>You will be the first to know about our sales - and we'll give you 5% off your next order!<\/p>",
+            "show_newsletter": true,
+            "apparition_delay": 5
+          }
+        }
+      },
+      "block_order": [
+        "newsletter_xLCDPA"
+      ],
+      "disabled": true,
+      "settings": {}
+    },
+    "privacy-banner": {
+      "type": "privacy-banner",
+      "disabled": true,
+      "settings": {
+        "text": "<p>Use this bar to show information about your cookie policy.<\/p>"
+      }
+    }
+  },
+  "order": [
+    "popups",
+    "privacy-banner"
+  ]
+}

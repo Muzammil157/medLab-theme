@@ -1,0 +1,123 @@
+/* Related Add-ons widget
+   Uses your theme's existing CSS variables where possible, with sane fallbacks.
+   Adjust the var(--...) names below to match your theme.liquid custom properties. */
+
+.related-addons {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border, #e5e5e5);
+}
+
+.related-addons__heading {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+  color: var(--color-foreground, #1a1a1a);
+}
+
+.related-addons__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.related-addons__row {
+  border: 1px solid var(--color-border, #e5e5e5);
+  border-radius: var(--radius, 8px);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.related-addons__row:has(.related-addons__checkbox:checked) {
+  border-color: var(--color-accent, #1a1a1a);
+  background-color: var(--color-accent-bg, rgba(0, 0, 0, 0.03));
+}
+
+.related-addons__row--soldout {
+  opacity: 0.55;
+}
+
+.related-addons__label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  cursor: pointer;
+}
+
+.related-addons__row--soldout .related-addons__label {
+  cursor: not-allowed;
+}
+
+.related-addons__checkbox {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--color-accent, #1a1a1a);
+}
+
+.related-addons__thumb {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: calc(var(--radius, 8px) - 2px);
+  overflow: hidden;
+  background: var(--color-background-alt, #f4f4f4);
+}
+
+.related-addons__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.related-addons__info {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.related-addons__title {
+  font-size: 0.9375rem;
+  color: var(--color-foreground, #1a1a1a);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.related-addons__price {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-foreground, #1a1a1a);
+  white-space: nowrap;
+}
+
+.related-addons__status {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-error, #c0392b);
+  white-space: nowrap;
+}
+
+.related-addons__subtotal {
+  margin: 0.875rem 0 0;
+  font-size: 0.875rem;
+  color: var(--color-foreground-muted, #666);
+}
+
+.related-addons__subtotal span {
+  font-weight: 600;
+  color: var(--color-foreground, #1a1a1a);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .related-addons__row {
+    transition: none;
+  }
+}

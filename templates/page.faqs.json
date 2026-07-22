@@ -1,0 +1,205 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "tabs_faq_wAKYqP": {
+      "type": "tabs-faq",
+      "blocks": {
+        "category_DLcpAz": {
+          "type": "category",
+          "settings": {
+            "faqs_category": "Ordering Process & Tracking",
+            "faqs_content": "<p>Easily manage your orders with clear guidance on placing, modifying, tracking, and payment options for a smooth experience.<\/p>"
+          }
+        },
+        "question_KUMTfB": {
+          "type": "question",
+          "settings": {
+            "faqs_title": "How can I place an order on your website?",
+            "faqs_text": "<p>Browse our catalog, add items to your cart, and proceed to checkout. You can create an account or checkout as a guest.<\/p>"
+          }
+        },
+        "question_hJtxTC": {
+          "type": "question",
+          "settings": {
+            "faqs_title": "Can I track my order after placing it?",
+            "faqs_text": "<p>Yes, once your order ships, you’ll receive a tracking number via email. Use this to track your order’s progress.<\/p>"
+          }
+        },
+        "question_RM6w6p": {
+          "type": "question",
+          "settings": {
+            "faqs_title": "What payment methods do you accept?",
+            "faqs_text": "<p>We accept major credit cards (Visa, MasterCard, American Express), PayPal, and other secure payment options.<\/p>"
+          }
+        },
+        "question_nXNjF9": {
+          "type": "question",
+          "settings": {
+            "faqs_title": "Can I modify or cancel my order after placing it?",
+            "faqs_text": "<p>Orders can only be modified or canceled before shipping. Please contact our Customer Service immediately at +1 (800) 660-5998 or <a>customerservice@medlabsupply.com<\/a>.<\/p>"
+          }
+        },
+        "category_ppQNaz": {
+          "type": "category",
+          "settings": {
+            "faqs_category": "Shipping Details",
+            "faqs_content": "<p>Understand our shipping options, delivery times, costs, and pickup services to get your orders conveniently and on time.<\/p>"
+          }
+        },
+        "question_hDyApK": {
+          "type": "question",
+          "settings": {
+            "faqs_title": "Do you ship internationally?",
+            "faqs_text": "<p>Currently, we only ship within the United States.<\/p>"
+          }
+        },
+        "question_QGYhyz": {
+          "type": "question",
+          "settings": {
+            "faqs_title": "How long does shipping take?",
+            "faqs_text": "<p>Standard shipping usually takes 3-7 business days, depending on your location. Expedited shipping options are also available at checkout.<\/p>"
+          }
+        },
+        "question_h3DpaV": {
+          "type": "question",
+          "settings": {
+            "faqs_title": "How much does shipping cost?",
+            "faqs_text": "<p>Shipping costs are calculated at checkout based on the weight, size, and destination of your order.<\/p>"
+          }
+        },
+        "question_P4kGxi": {
+          "type": "question",
+          "settings": {
+            "faqs_title": "Can I pick up my order in person?",
+            "faqs_text": "<p>Yes, local pickup is available at our store: 2939 N. Powerline Road, Pompano Beach, FL 33069, USA.<\/p>"
+          }
+        },
+        "category_Y4DzcF": {
+          "type": "category",
+          "settings": {
+            "faqs_category": "Product Concerns & Support",
+            "faqs_content": "<p>Find solutions for product inquiries, technical support, or handling issues with damaged or defective items efficiently.<\/p>"
+          }
+        },
+        "question_xEG7fV": {
+          "type": "question",
+          "settings": {
+            "faqs_title": "What should I do if I receive a damaged or defective product?",
+            "faqs_text": "<p>Contact us immediately at <a>customerservice@medlabsupply.com<\/a> or call <a href=\"tel:+1 (800) 660-5998\" title=\"tel:+1 (800) 660-5998\">+1 (800) 660-5998<\/a>. Please include your order number and photos of the damaged product.<\/p>"
+          }
+        },
+        "question_TYpbWj": {
+          "type": "question",
+          "settings": {
+            "faqs_title": "How can I find product details or technical specifications?",
+            "faqs_text": "<p>Product details are listed on each product page. For additional support, contact our team at <a>customerservice@medlabsupply.com<\/a>.<\/p>"
+          }
+        },
+        "question_ARMTgr": {
+          "type": "question",
+          "settings": {
+            "faqs_title": "Do you offer bulk discounts for large orders?",
+            "faqs_text": "<p>Yes, we offer discounts for bulk purchases. Contact us at <a href=\"mailto:bulkorders@medlabsupply.com\" title=\"mailto:bulkorders@medlabsupply.com\">bulkorders@medlabsupply.com<\/a> for pricing details.<\/p>"
+          }
+        },
+        "category_B7nQch": {
+          "type": "category",
+          "settings": {
+            "faqs_category": "Returns & Exchanges",
+            "faqs_content": "<p>Learn about our hassle-free return process, refund policies, and guidelines for exchanges to ensure your satisfaction.<\/p>"
+          }
+        },
+        "question_YXEJ4q": {
+          "type": "question",
+          "settings": {
+            "faqs_title": "What is your return policy?",
+            "faqs_text": "<p>We accept returns within 30 days of delivery for unused, unopened items in their original packaging.<\/p><p>Customer satisfaction is our top priority at Med Lab Supply. As such, we would like you to be completely satisfied with your purchase. If you need to return an item, please contact our customer service department within 30 days of receipt of your purchase. Any item being returned for any other reason other than it being defective or shipped in error, may be subject to a 15% restocking fee.<\/p>"
+          }
+        },
+        "question_GC9tmH": {
+          "type": "question",
+          "settings": {
+            "faqs_title": "How do I initiate a return?",
+            "faqs_text": "<p>Contact our Customer Service team at customerservice@medlabsupply.com with your order number and reason for return. We’ll guide you through the process.<\/p><p>Before returning any item, please obtain a Return Merchandise Authorization (RMA) number. NO returns, of any type, will be accepted without an RMA number. Items returned without a RMA number will receive a store credit for merchandise minus 15% restocking fee.<\/p>"
+          }
+        },
+        "question_RniRHN": {
+          "type": "question",
+          "settings": {
+            "faqs_title": "Do you offer refunds or replacements?",
+            "faqs_text": "<p>Refunds or replacements are issued once the returned item is received and inspected.<\/p>"
+          }
+        },
+        "question_gPgyan": {
+          "type": "question",
+          "settings": {
+            "faqs_title": "Are there any non-returnable items?",
+            "faqs_text": "<p>Yes, the following will not be accepted for return, for any reason unless deemed defective or shipped in error. Items that have been discontinued, items that are outdated, shelf worn, used or defaced, unsuitable for re-sale, chemicals or oils that have been opened, certain medical supplies and custom orders are non-returnable for safety reasons.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "category_DLcpAz",
+        "question_KUMTfB",
+        "question_hJtxTC",
+        "question_RM6w6p",
+        "question_nXNjF9",
+        "category_ppQNaz",
+        "question_hDyApK",
+        "question_QGYhyz",
+        "question_h3DpaV",
+        "question_P4kGxi",
+        "category_Y4DzcF",
+        "question_xEG7fV",
+        "question_TYpbWj",
+        "question_ARMTgr",
+        "category_B7nQch",
+        "question_YXEJ4q",
+        "question_GC9tmH",
+        "question_RniRHN",
+        "question_gPgyan"
+      ],
+      "settings": {
+        "heading": "Help Center: FAQ's",
+        "content": "<p>Find quick answers to your questions about orders, shipping, returns, and product support for a seamless shopping experience.<\/p>"
+      }
+    },
+    "section_devider_G4HFjk": {
+      "type": "section-devider",
+      "settings": {
+        "edge_to_edge": true
+      }
+    },
+    "contact_form_q3cV4i": {
+      "type": "contact-form",
+      "settings": {
+        "form_heading": "",
+        "form_content": "",
+        "show_store_info": false,
+        "store_heading": "Find us",
+        "store_info": "",
+        "show_contact_info": true,
+        "contact_info_heading": "Get in Touch with Us",
+        "contact_info_text": "<p>We’re here to assist with your questions, feedback, or support. Reach out anytime, and we’ll respond promptly!<\/p>",
+        "contact_1_icon": "bi-phone",
+        "contact_1_heading": "Business Phone Number",
+        "contact_1_text": "<p><a href=\"tel:+1 (800) 660-5998\" title=\"tel:+1 (800) 660-5998\">+1 (800) 660-5998<\/a><\/p>",
+        "contact_3_icon": "bi-shop-pin",
+        "contact_3_heading": "Store Location",
+        "contact_3_text": "<p>2939 N. Powerline Road Pompano Beach, FL 33069 USA<\/p>",
+        "contact_2_icon": "bi-email",
+        "contact_2_heading": "Business Email",
+        "contact_2_text": "<p><a href=\"mailto:customerservice@medlabsupply.com\" title=\"mailto:customerservice@medlabsupply.com\">customerservice@medlabsupply.com<\/a><\/p>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "tabs_faq_wAKYqP",
+    "section_devider_G4HFjk",
+    "contact_form_q3cV4i"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "rich_text_ARwYnW": {
+      "type": "rich-text",
+      "settings": {
+        "text_width": "wide",
+        "text_center": false,
+        "title": "",
+        "content": "<p>For 19 years, Med Lab Supply, a family-owned and operated business based in Florida, has been a trusted supplier of essential materials to the medical, scientific, and laboratory industries. Our expertise spans a diverse range of products, including solvents, chemicals, open glass vials, seals, vial stoppers, sterile vials, diabetic syringes, and hypodermic syringes.<\/p><p>Our mission is rooted in precision, reliability, and exceptional service. We approach every client relationship with the same level of dedication—whether fulfilling a single-item order or a large-scale bulk request. Our streamlined processes and commitment to quality ensure our clients receive solutions tailored to their exact needs.<\/p><p>As a family-operated company, we bring a personal touch to a professional field, emphasizing integrity and long-term partnerships. With nearly two decades of experience, we have built a reputation for delivering consistent, dependable products that uphold the rigorous standards of the industries we serve.<\/p><p>At Med Lab Supply, we are proud to support the advancement of science and healthcare by providing high-quality tools and materials that meet the needs of professionals, researchers, and end users alike. Our broad client base includes individuals, laboratories, healthcare providers, and organizations of all sizes, each relying on our trusted products to achieve their goals with precision and confidence.<\/p>",
+        "button_text": "",
+        "button_link": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_ARwYnW"
+  ]
+}

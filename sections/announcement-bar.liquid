@@ -1,0 +1,262 @@
+{%- capture section_settings -%}
+{
+  "showNewsletter": {{ section.settings.show_newsletter | json }}
+}
+{%- endcapture -%}
+
+<section data-section-id="{{ section.id }}" data-section-type="announcement-bar" data-section-settings="{{ section_settings | escape_once }}">
+  {%- if section.settings.show_newsletter -%}
+    <div id="announcement-bar-newsletter" class="announcement-bar__newsletter hidden-phone" aria-hidden="true">
+      <div class="container">
+        <div class="announcement-bar__close-container">
+          <button class="announcement-bar__close" data-action="toggle-newsletter">
+            <span class="visually-hidden">{{ 'general.accessibility.close' | t }}</span>
+            {%- render 'icon', icon: 'close' -%}
+          </button>
+        </div>
+      </div>
+
+      <div class="container container--extra-narrow">
+        <div class="announcement-bar__newsletter-inner">
+          {%- if section.settings.newsletter_title != blank -%}
+            <h2 class="heading h1">{{ section.settings.newsletter_title | escape }}</h2>
+          {%- endif -%}
+
+          {%- if section.settings.newsletter_content != blank -%}
+            <div class="rte">
+              {{ section.settings.newsletter_content }}
+            </div>
+          {%- endif -%}
+
+          {%- assign newsletter_id = 'newsletter-' | append: section.id -%}
+
+          <div class="newsletter">
+            {%- form 'customer', id: newsletter_id, class: 'form newsletter__form' -%}
+              {%- if form.posted_successfully? -%}
+                <p class="alert alert--success alert--center">{{ 'home_page.newsletter.success' | t }}</p>
+                {%- if form.context == 'announcement-bar' -%}
+                  {%- assign open_announcement = true -%}
+                {%- endif -%}
+              {%- else -%}
+                {%- if form.errors -%}
+                  <p class="alert alert--error">{{ form.errors.messages['email'] }}</p>
+                {%- endif -%}
+
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                <input type="hidden" name="contact[context]" value="announcement-bar">
+
+                <div class="form__input-row">
+                  <div class="form__input-wrapper form__input-wrapper--labelled">
+                    <input type="email" id="announcement[contact][email]" name="contact[email]" class="form__field form__field--text" autofocus required>
+                    <label for="announcement[contact][email]" class="form__floating-label">{{ 'home_page.newsletter.input' | t }}</label>
+                  </div>
+
+                  <button type="submit" class="form__submit button button--primary">{{ 'home_page.newsletter.submit' | t }}</button>
+                </div>
+              {%- endif -%}
+            {%- endform -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="announcement-bar">
+    <div class="container">
+      <div class="announcement-bar__inner">
+
+        {% if section.settings.phone_text != blank %}
+          <div class="announcement-bar_contact_block hidden-pocket hidden-lap">
+            <div class="announcement-bar_contact_icon">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10.8915 4.05809C11.6382 4.20378 12.3245 4.56898 12.8625 5.10696C13.4004 5.64494 13.7656 6.33121 13.9113 7.07795M10.8915 1C12.4429 1.17235 13.8896 1.8671 14.9941 2.97018C16.0985 4.07326 16.7951 5.5191 16.9694 7.0703M16.2049 13.1712V15.4648C16.2058 15.6777 16.1621 15.8884 16.0768 16.0835C15.9915 16.2786 15.8664 16.4537 15.7095 16.5977C15.5526 16.7416 15.3674 16.8512 15.1657 16.9194C14.964 16.9876 14.7503 17.013 14.5382 16.9938C12.1857 16.7382 9.92588 15.9343 7.94042 14.6467C6.0932 13.4729 4.52709 11.9068 3.35329 10.0596C2.06123 8.0651 1.25715 5.79431 1.00621 3.43118C0.9871 3.21976 1.01223 3.00669 1.07998 2.80551C1.14774 2.60434 1.25664 2.41948 1.39976 2.2627C1.54287 2.10592 1.71706 1.98066 1.91124 1.89489C2.10542 1.80912 2.31533 1.76472 2.5276 1.76452H4.82117C5.1922 1.76087 5.55189 1.89226 5.83321 2.13419C6.11453 2.37613 6.29828 2.71211 6.35021 3.0795C6.44702 3.81349 6.62655 4.53418 6.88538 5.22781C6.98824 5.50145 7.0105 5.79884 6.94953 6.08474C6.88855 6.37065 6.74689 6.63308 6.54134 6.84095L5.5704 7.81189C6.65874 9.7259 8.24352 11.3107 10.1575 12.399L11.1285 11.4281C11.3363 11.2225 11.5988 11.0809 11.8847 11.0199C12.1706 10.9589 12.468 10.9812 12.7416 11.084C13.4352 11.3429 14.1559 11.5224 14.8899 11.6192C15.2613 11.6716 15.6005 11.8587 15.8429 12.1448C16.0854 12.431 16.2142 12.7962 16.2049 13.1712Z" stroke="#0B253C" stroke-width="1.52904" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            {{ section.settings.phone_text }}
+          </div>
+        {% endif %}
+        
+        {%- if section.settings.link != blank -%}
+          <a href="{{ section.settings.link }}" class="announcement-bar__content announcement-bar__content--{{ section.settings.text_position }}">{{ section.settings.text | escape }}</a>
+        {%- else -%}
+          <p class="announcement-bar__content announcement-bar__content--{{ section.settings.text_position }}">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.show_newsletter -%}
+          <div class="announcement-bar-subscribe__button hidden-pocket hidden-lap">
+            <button type="button" class="announcement-bar__button hidden-phone" data-action="toggle-newsletter" aria-expanded="false" aria-controls="announcement-bar-newsletter">
+              {%- render 'icon', icon: 'newsletter' -%}
+              {{- section.settings.newsletter_button | escape -}}
+            </button>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .announcement-bar {
+    background: {{ section.settings.background }};
+    color: {{ section.settings.text_color }};
+  }
+  :root {
+    --subscribe-button-bg: {{ section.settings.subscribe_background }};
+    --subscribe-button-text: {{ section.settings.subscribe_text }};
+  }
+
+  .announcement-bar-subscribe__button {
+    flex: 1 0 0;
+    text-align: right;
+  }
+
+  .announcement-bar_contact_block {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    flex: 1 0 0;
+  }
+  
+  .announcement-bar_contact_icon {
+    width: 100%;
+    height: 100%;
+    max-width: 30px;
+    max-height: 30px;
+    min-width: 30px;
+    min-height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--subscribe-button-bg);
+    color: var(--subscribe-button-text);
+    border-radius: 100%;
+  }
+  
+  .announcement-bar_contact_icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .announcement-bar_contact_block p {
+    font-size: 18px;
+    font-weight: 500;
+  }
+</style>
+
+<script>
+  {%- if section.settings.show_newsletter -%}
+    document.documentElement.style.setProperty('--announcement-bar-button-width', document.querySelector('.announcement-bar__button').clientWidth + 'px');
+  {%- else -%}
+    document.documentElement.style.removeProperty('--announcement-bar-button-width');
+  {%- endif -%}
+
+  document.documentElement.style.setProperty('--announcement-bar-height', document.getElementById('shopify-section-{{ section.id }}').clientHeight + 'px');
+</script>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "class": "shopify-section--announcement-bar",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#0A73B9"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Announce something here"
+    },
+    {
+      "type": "select",
+      "id": "text_position",
+      "label": "Text position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left",
+      "info": "Text is always centered on mobile."
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Contact Number"
+    },
+    {
+      "type": "richtext",
+      "id": "phone_text",
+      "label": "Contact Number",
+      "default": "<p>+1 (800) 660-5998</p>"
+    },
+    {
+      "type": "header",
+      "content": "Newsletter"
+    },
+    {
+      "type": "paragraph",
+      "content": "Customers who subscribe will have their email address added to the \"accepts marketing\" [customer list](/admin/customers?query=&accepts_marketing=1)."
+    },
+    {
+      "type": "paragraph",
+      "content": "Only visible on desktop."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show sign up form",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "newsletter_button",
+      "label": "Open button",
+      "default": "Subscribe & Save"
+    },
+    {
+      "type": "color",
+      "id": "subscribe_background",
+      "label": "Button Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "subscribe_text",
+      "label": "Button Text",
+      "default": "#333333"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_title",
+      "label": "Heading",
+      "default": "Newsletter"
+    },
+    {
+      "type": "richtext",
+      "id": "newsletter_content",
+      "label": "Text",
+      "default": "<p>A short sentence describing what someone will receive by subscribing</p>"
+    }
+  ]
+}
+{% endschema %}
